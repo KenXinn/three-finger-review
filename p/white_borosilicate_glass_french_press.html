@@ -30,17 +30,26 @@
     .desc p { color:#cbd5e1; margin-bottom:12px; }
     footer { text-align:center; color:var(--muted); font-size:0.85rem; margin-top:40px; }
     footer a { color:#38bdf8; }
+    .ad-rail { display:none; position:fixed; top:84px; width:160px; min-height:600px; z-index:20; align-items:flex-start; justify-content:center; }
+    .ad-rail.left { left:max(12px, calc(50% - 610px)); }
+    .ad-rail.right { right:max(12px, calc(50% - 610px)); }
+    .ad-inline { margin:14px auto 24px; text-align:center; min-height:50px; display:flex; justify-content:center; align-items:center; overflow:hidden; }
+    @media (min-width:1240px) { .ad-rail { display:flex; } }
   </style>
 </head>
 <body>
+  <aside id="ad-left" class="ad-rail left" aria-label="Advertisement"></aside>
+  <aside id="ad-right" class="ad-rail right" aria-label="Advertisement"></aside>
   <main>
     <a class="back" href="../index.html">&larr; Three Finger Review</a>
     <h1>White Borosilicate Glass French Press — Is It Actually Worth It?</h1>
     <img class="hero-img" src="../images/white_borosilicate_glass_french_press.jpg" alt="White Borosilicate Glass French Press — Is It Actually Worth It?" />
     <div class="actions"><a class="cta" href="https://s.click.aliexpress.com/e/_c4O11hfL" target="_blank" rel="nofollow sponsored noopener">&#128722; Check Latest Price &amp; Buy Now</a><a class="cta yt" href="https://youtu.be/jxaHDs5QGvA" target="_blank" rel="noopener">&#9654; Watch Full Video on YouTube</a></div>
+    <div id="ad-cta-banner" class="ad-inline" aria-label="Advertisement"></div>
     <div class="vid"><iframe src="https://www.youtube.com/embed/jxaHDs5QGvA" title="White Borosilicate Glass French Press — Is It Actually Worth It?" frameborder="0" allowfullscreen></iframe></div>
     <div class="desc"><p>Take a closer look at this white borosilicate glass French press for coffee and refreshing tea, with hot and cold brewing in mind. It is currently reduced to $11.86 from $20.44, so check the link in the description, and if you don&#x27;t get the link there, please check the link in the comments.</p><p>Was $20.44, now $11.86</p><p>👉 Check the link in the description — if you don&#x27;t see the link, please check the link in the comments!</p><p>*The link in the description or comments is an affiliate link. I may earn a small commission at no extra cost to you. Prices may vary, so check the latest price via the link.*</p><p>#whiteFrenchpress #borosilicateglassFrenchpress #Frenchpresscoffeemaker #Frenchpressteamaker #hotandcoldbrew #coffeebrewing #teabrewing #kitchencoffeeaccessories</p></div>
     <footer>&copy; 2026 Three Finger Review &bull; <a href="../privacy.html">Privacy Policy</a></footer>
   </main>
+  <script src="../ads.js" defer></script>
 </body>
 </html>
