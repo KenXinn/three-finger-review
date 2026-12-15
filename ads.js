@@ -18,6 +18,12 @@
     '<script data-cfasync="false" src="https://bicea.org/22/b0204a5e525dc9dd745aa01a4db61589"><\/script>' +
     '</body></html>';
 
+  var BANNER_728x90_DOC =
+    '<!DOCTYPE html><html><head><meta charset="UTF-8"><style>html,body{margin:0;padding:0;overflow:hidden;background:transparent;}</style></head><body>' +
+    '<script>atOptions={"key":"502745ff51c4b31650325b258203d6a4","format":"iframe","height":90,"width":728,"params":{}};<\/script>' +
+    '<script data-cfasync="false" src="https://bicea.org/22/502745ff51c4b31650325b258203d6a4"><\/script>' +
+    '</body></html>';
+
   function mountSkyscraper(el) {
     if (!el) return;
     if (window.innerWidth < 1240) {
@@ -41,6 +47,21 @@
     if (!el) return;
     el.innerHTML = "";
     el.style.display = "block";
+    if (window.innerWidth >= 768) {
+      var lbWrap = document.createElement("div");
+      lbWrap.style.cssText = "display:flex;justify-content:center;margin:0 0 14px;";
+      var ifr = document.createElement("iframe");
+      ifr.width = "728";
+      ifr.height = "90";
+      ifr.frameBorder = "0";
+      ifr.scrolling = "no";
+      ifr.style.border = "0";
+      ifr.style.overflow = "hidden";
+      ifr.style.background = "transparent";
+      ifr.srcdoc = BANNER_728x90_DOC;
+      lbWrap.appendChild(ifr);
+      el.appendChild(lbWrap);
+    }
     var box = document.createElement("div");
     box.id = "container-d28485b9ba8112f85540883243c0e5df";
     el.appendChild(box);
@@ -51,6 +72,15 @@
     sc.setAttribute("data-cfasync", "false");
     sc.src = "https://bicea.org/21/d28485b9ba8112f85540883243c0e5df";
     el.appendChild(sc);
+  }
+
+  function mountSocialBar() {
+    if (document.getElementById("ad-social-bar")) return;
+    var sc = document.createElement("script");
+    sc.id = "ad-social-bar";
+    sc.setAttribute("data-cfasync", "false");
+    sc.src = "https://bicea.org/14/2b639a7f9f992c2b1a0676b1f1e88618";
+    document.body.appendChild(sc);
   }
 
   function mountMobileSticky() {
@@ -99,5 +129,6 @@
     mountSkyscraper(document.getElementById("ad-right"));
     mountNativeBanner(document.getElementById("ad-cta-banner"));
     mountMobileSticky();
+    mountSocialBar();
   });
 })();
