@@ -6,6 +6,10 @@
  * - Mobile (< 1240px): Sticky Bottom Banner 320x50 (isolated iframe srcdoc + tombol tutup)
  */
 (function () {
+  // Mode ringan selama masa indexing Google: hanya tampilkan Native Banner saja.
+  // Ubah ke false nanti jika artikel sudah banyak terindeks untuk aktifkan semua slot (Skyscraper, 728x90, Mobile Sticky, Social Bar).
+  var LIGHT_INDEXING_MODE = true;
+
   var BANNER_160x600_DOC =
     '<!DOCTYPE html><html><head><meta charset="UTF-8"><style>html,body{margin:0;padding:0;overflow:hidden;background:transparent;}</style></head><body>' +
     '<script>atOptions={"key":"287df3036933ac594a62be1b32b1e2ae","format":"iframe","height":600,"width":160,"params":{}};<\/script>' +
@@ -47,7 +51,7 @@
     if (!el) return;
     el.innerHTML = "";
     el.style.display = "block";
-    if (window.innerWidth >= 768) {
+    if (!LIGHT_INDEXING_MODE && window.innerWidth >= 768) {
       var lbWrap = document.createElement("div");
       lbWrap.style.cssText = "display:flex;justify-content:center;margin:0 0 14px;";
       var ifr = document.createElement("iframe");
@@ -125,10 +129,12 @@
   }
 
   document.addEventListener("DOMContentLoaded", function () {
-    mountSkyscraper(document.getElementById("ad-left"));
-    mountSkyscraper(document.getElementById("ad-right"));
     mountNativeBanner(document.getElementById("ad-cta-banner"));
-    mountMobileSticky();
-    mountSocialBar();
+    if (!LIGHT_INDEXING_MODE) {
+      mountSkyscraper(document.getElementById("ad-left"));
+      mountSkyscraper(document.getElementById("ad-right"));
+      mountMobileSticky();
+      mountSocialBar();
+    }
   });
 })();
